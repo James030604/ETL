@@ -67,20 +67,25 @@ namespace std {
 template<typename T>
 class allocator {
  public:
+  using value_type      = T;
   using pointer         = T*;
   using const_pointer   = const T*;
-  using value_type      = T;
   using reference       = T&;
-  using const_reference =  const T&;
+  using const_reference = const T&;
+  using size_type       = std::size_t;
+  using difference_type = std::ptrdiff_t;
+  using propagate_on_container_move_assignment = std::true_type;
   
-  // construct helper using placement new:
-/*  static void construct(reference p, const_reference value) {
-    new (&p) T(value); // T must support copy-constructor
-  }
-  */
+  template<typename T2> struct rebind { typedef allocator<T2> other; };
+  
+  allocator() noexcept {}
+  allocator(const allocator&) noexcept {};
+  template<typename T2> allocator(const allocator<T2>&) noexcept {};
+  
+  /// Constructs an object of type T in allocated uninitialized storage using placement new.
   template<typename T2, typename... Args>
   static void construct(T2* p, Args&&... value) {
-    new((void*)p) T2(std::forward<Args>(value)...);
+    ::new((void*)p) T2(std::forward<Args>(value)...);
   }    
 
   // destroy helper to invoke destructor explicitly.
