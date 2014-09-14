@@ -33,6 +33,9 @@
 
 #ifndef ETL_LIBSTD_FUNCTIONAL_
 #define ETL_LIBSTD_FUNCTIONAL_
+
 #include "h/functional.h"
 #include "h/functional_operators.h"
+#include "h/functional_reference_wrapper.h"
+
 #endif // ETL_LIBSTD_FUNCTIONAL_
