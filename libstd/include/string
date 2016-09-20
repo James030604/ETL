@@ -35,8 +35,8 @@
 #define ETL_LIBSTD_STRING_
 
 #include "h/char_traits.h"
-#include <vector>
-#include <memory>
+#include <libstd\include\vector>
+#include <libstd\include\memory>
 
 namespace std {
 
